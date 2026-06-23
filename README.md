@@ -216,3 +216,38 @@ Response: `400 OUT_OF_SCOPE`
   "sources": []
 }
 ```
+
+## End-to-End Setup
+
+### 1. Clone the repository
+git clone https://github.com/rajeshvantapati117-lgtm/rag-multitenant.git
+cd rag-multitenant
+
+### 2. Install dependencies
+npm install
+
+### 3. Create .env file
+PORT=3000  
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/rag_db  
+GROQ_API_KEY=your_groq_api_key  
+JWT_SECRET=mysecretkey123  
+
+### 4. Setup PostgreSQL database
+Create database:
+rag_db
+
+Run the schema provided in README:
+- tenants table  
+- documents table  
+- document_chunks table  
+
+### 5. Run the project
+npm run dev  
+OR  
+npx ts-node src/index.ts  
+
+### 6. Run tests
+npm test  
+
+### 7. (Optional) Docker setup
+docker-compose up --build  
