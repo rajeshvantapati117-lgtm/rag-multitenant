@@ -1,13 +1,15 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import { connectDB } from './db';
+import tenantRoutes from './api/tenantRoutes';
+import documentRoutes from './api/documentRoutes';
+import queryRoutes from './api/queryRoutes';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -21,19 +23,21 @@ app.get('/health', async (req, res) => {
       data: {
         status: 'healthy',
         database: 'connected',
-        timestamp: new Date().toISOString()
-      }
+        timestamp: new Date().toISOString(),
+      },
     });
   } catch (error) {
     res.status(503).json({
       success: false,
-      data: { status: 'unhealthy', database: 'disconnected' }
+      data: { status: 'unhealthy', database: 'disconnected' },
     });
   }
 });
 
-// Routes (we'll add these next)
-// app.use('/tenant', tenantRoutes);
+// Routes
+app.use('/tenant', tenantRoutes);
+app.use('/tenant', documentRoutes);
+app.use('/tenant', queryRoutes);
 
 // 404 handler
 app.use((req, res) => {
